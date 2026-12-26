@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chibiprint.id - Y2K Photobooth & Print Store</title>
+<meta name="description" content="Cetak foto, photobooth Y2K, ganci custom, jasa cetak, dan custom gift. Order cepat lewat WhatsApp.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="home">
+
+<!-- ilustrasi chibi & ikon (dipakai berulang lewat <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="chibi" viewBox="0 0 120 120">
+      <g stroke="#3b1a4a" stroke-width="3" stroke-linejoin="round">
+        <circle cx="24" cy="30" r="15" style="fill:var(--hair)"/>
+        <circle cx="96" cy="30" r="15" style="fill:var(--hair)"/>
+        <ellipse cx="60" cy="60" rx="46" ry="44" style="fill:var(--hair)"/>
+        <path d="M26 120 C26 102 42 98 60 98 C78 98 94 102 94 120 Z" style="fill:var(--outfit)"/>
+        <ellipse cx="60" cy="66" rx="38" ry="34" fill="#ffe6da"/>
+        <path d="M22 62 C22 36 40 28 60 28 C80 28 98 36 98 62 C90 50 82 46 74 48 C70 42 64 44 60 52 C56 44 50 42 46 48 C38 46 30 50 22 62 Z" style="fill:var(--hair)"/>
+      </g>
+      <ellipse cx="43" cy="74" rx="6.5" ry="8.5" fill="#3b1a4a"/>
+      <ellipse cx="77" cy="74" rx="6.5" ry="8.5" fill="#3b1a4a"/>
+      <circle cx="45.5" cy="71" r="2.6" fill="#fff"/>
+      <circle cx="79.5" cy="71" r="2.6" fill="#fff"/>
+      <circle cx="41.5" cy="77.5" r="1.2" fill="#fff"/>
+      <circle cx="75.5" cy="77.5" r="1.2" fill="#fff"/>
+      <ellipse cx="31" cy="86" rx="7" ry="4" fill="#ff8fbe" opacity=".65"/>
+      <ellipse cx="89" cy="86" rx="7" ry="4" fill="#ff8fbe" opacity=".65"/>
+      <path d="M54 88 Q57 92 60 88 Q63 92 66 88" fill="none" stroke="#3b1a4a" stroke-width="2.2" stroke-linecap="round"/>
+      <g style="fill:var(--bow)" stroke="#3b1a4a" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M96 30 L82 20 L82 40 Z"/>
+        <path d="M96 30 L110 20 L110 40 Z"/>
+        <circle cx="96" cy="30" r="4.5"/>
+      </g>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1Z" fill="currentColor" stroke="#3b1a4a" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 C4 14 2 10 2 7 A5 5 0 0 1 12 6 A5 5 0 0 1 22 7 C22 10 20 14 12 21Z" fill="currentColor" stroke="#3b1a4a" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- bingkai layar & strip foto di pinggir -->
+<div class="frame" aria-hidden="true"></div>
+<div class="frame-line" aria-hidden="true"></div>
+<div class="vstrip left" id="vsL" aria-hidden="true"></div>
+<div class="vstrip right" id="vsR" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true"><div>★ WELCOME TO CHIBIPRINT.ID ★ Y2K PHOTOBOOTH & CUSTOM PRINT ★ ORDER VIA WHATSAPP ★ PROSES CEPAT ★ HASIL TAJAM & WARNA CERAH ★ WELCOME TO CHIBIPRINT.ID ★ Y2K PHOTOBOOTH & CUSTOM PRINT ★</div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="logo.jpg" alt="Logo Chibiprint.id" onerror="this.style.visibility='hidden'"><span>chibiprint.id</span></a>
+    <nav class="links" aria-label="Menu utama">
+      <a href="#home" data-go="home">Home</a>
+      <a href="#pricelist" data-go="pricelist">Pricelist</a>
+      <a href="#template" data-go="template">Template</a>
+      <a href="#qris" data-go="qris">QRIS</a>
+      <a class="cta" href="#order" data-go="order">Order Now<span class="badge" id="badge"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero panel" data-tab="home">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">♡ official store</span>
+      <h1>Cetak foto <span class="chrome">gemes</span> ala photobooth</h1>
+      <p>Cetak foto, ganci custom, jasa cetak, dan hadiah unik. Pilih produknya, isi form, lalu kirim pesananmu ke WhatsApp.</p>
+      <div class="btns">
+        <a class="btn primary" href="#order">Order Now</a>
+        <a class="btn" href="#pricelist">Lihat Pricelist</a>
+      </div>
+      <div class="perks">
+        <span>Proses 1–3 hari kerja</span>
+        <span>Cetak tajam & cerah</span>
+      </div>
+    </div>
+    <div class="booth" aria-hidden="true">
+      <svg class="deco d1"><use href="#spark"/></svg>
+      <svg class="deco d2"><use href="#heart"/></svg>
+      <svg class="deco d3"><use href="#spark"/></svg>
+      <div class="burst"><b>ORDER<br>NOW!</b></div>
+      <div class="strip">
+        <div class="shot v1"><svg class="ch" viewBox="0 0 120 120"><use href="#chibi"/></svg></div>
+        <div class="shot v2"><svg class="ch" viewBox="0 0 120 120"><use href="#chibi"/></svg></div>
+        <div class="shot v3"><svg class="ch" viewBox="0 0 120 120"><use href="#chibi"/></svg></div>
+        <small>chibiprint.id</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA ORDER -->
+<section class="panel" data-tab="home" style="padding-top:10px">
+  <div class="wrap">
+    <h2>Cara order</h2>
+    <p class="sub">Empat langkah, selesai dalam beberapa menit.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Pilih produk</h3><p>Lihat pricelist, lalu pilih di form.</p></div>
+      <div class="step"><b>2</b><h3>Tambah ke nota</h3><p>Boleh lebih dari satu produk.</p></div>
+      <div class="step"><b>3</b><h3>Kirim ke WhatsApp</h3><p>Pesanan otomatis tertulis rapi di chat.</p></div>
+      <div class="step"><b>4</b><h3>Bayar lewat QRIS</h3><p>Kirim bukti transfer, pesanan diproses.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICELIST -->
+<section id="pricelist" class="panel" data-tab="pricelist">
+  <div class="wrap">
+    <h2>Pricelist</h2>
+    <p class="sub">Harga lengkap semua produk dan layanan Chibiprint.id.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="win">
+      <div class="bar"><span id="winTitle">pricelist.exe</span><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>✕</i></span></div>
+      <div class="body" id="priceBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="panel" data-tab="order">
+  <div class="wrap">
+    <h2>Order Now</h2>
+    <p class="sub">Pilih produk, klik “Tambah ke nota”, lalu kirim ke WhatsApp.</p>
+    <div class="order-grid">
+      <div class="win">
+        <div class="bar"><span>order_form.exe</span><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>✕</i></span></div>
+        <div class="body">
+          <label for="cat">Kategori produk</label>
+          <select id="cat"></select>
+
+          <label for="prod">Produk</label>
+          <select id="prod"></select>
+
+          <div class="row">
+            <div>
+              <label for="tpl">Kode template / keterangan</label>
+              <input id="tpl" type="text" placeholder="Contoh: G12, background pink">
+            </div>
+            <div>
+              <label for="qty">Jumlah</label>
+              <input id="qty" type="number" min="1" value="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <button type="button" class="btn primary block" id="addBtn" style="margin-top:18px">+ Tambah ke nota</button>
+          <div class="msg" id="addMsg" role="status"></div>
+
+          <hr class="cut">
+
+          <label for="nama">Nama pemesan</label>
+          <input id="nama" type="text" placeholder="Nama kamu" autocomplete="name">
+
+          <label>Pengiriman foto</label>
+          <div class="radios">
+            <label><input type="radio" name="kirim" value="wa" checked> Kirim lewat chat WhatsApp</label>
+            <label><input type="radio" name="kirim" value="gdrive"> Link Google Drive</label>
+          </div>
+          <input id="gdrive" type="url" placeholder="https://drive.google.com/..." style="margin-top:10px;display:none">
+          <div class="hint"><b>Tips:</b> bingung pakai Google Drive? Pilih “chat WhatsApp” dan kirim fotonya langsung setelah pesanan terkirim.</div>
+
+          <label for="catatan">Catatan tambahan</label>
+          <textarea id="catatan" placeholder="Contoh: tolong cetak glossy"></textarea>
+        </div>
+      </div>
+
+      <!-- NOTA: seluruh blok (struk + tombol) ikut menempel, jadi tombol tidak tertutup -->
+      <div id="nota">
+        <div class="rwrap">
+          <div class="receipt" aria-live="polite">
+            <h3>CHIBIPRINT.ID</h3>
+            <div class="c">--- OFFICIAL RECEIPT ---</div>
+            <div class="dash"></div>
+            <div>Tanggal : <span id="rDate">-</span></div>
+            <div>Pemesan : <span id="rName">-</span></div>
+            <div class="dash"></div>
+            <div id="rItems"><div class="sm">Belum ada item pesanan.</div></div>
+            <div class="dash"></div>
+            <div class="line total"><span>TOTAL EST.</span><span id="rTotal">Rp 0</span></div>
+            <div class="dash"></div>
+            <div>Catatan : <span id="rNote">-</span></div>
+            <div class="dash"></div>
+            <div class="c">★ TERIMA KASIH ★</div>
+          </div>
+        </div>
+        <a class="btn wa block" id="sendBtn" href="#order" target="_blank" rel="noopener">Fix order & kirim ke WhatsApp</a>
+        <div class="msg" id="sendMsg" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE -->
+<section id="template" class="panel" data-tab="template">
+  <div class="wrap">
+    <h2>Template</h2>
+    <p class="sub">Pilih template favoritmu, lalu tulis kodenya di kolom keterangan form order.</p>
+    <div class="gal">
+      <figure><img src="template-g.png" alt="Template Series G" loading="lazy"><figcaption>Series G</figcaption></figure>
+      <figure><img src="template-a.png" alt="Template Series A" loading="lazy"><figcaption>Series A</figcaption></figure>
+      <figure><img src="template-r1.png" alt="Template Series R Part 1" loading="lazy"><figcaption>Series R Part 1</figcaption></figure>
+      <figure><img src="template-r2.png" alt="Template Series R Part 2" loading="lazy"><figcaption>Series R Part 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- QRIS -->
+<section id="qris" class="panel" data-tab="qris">
+  <div class="wrap">
+    <h2>QRIS</h2>
+    <p class="sub">Scan pakai GoPay, OVO, Dana, ShopeePay, atau mobile banking.</p>
+    <div class="win qris">
+      <div class="bar"><span>qris.exe</span><span class="ctl" aria-hidden="true"><i>_</i><i>□</i><i>✕</i></span></div>
+      <div class="body">
+        <img src="qris.jpg" alt="QRIS Chibiprint.id" loading="lazy">
+        <b>Chibiprint.id</b>
+        <small>NMID : ID1025424061188</small>
+        <div class="hint"><b>Tips:</b> simpan bukti transfer, lalu kirim ke WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="filmband foot" id="bandBottom" aria-hidden="true"></div>
+  <div class="foot-text">
+    <b>chibiprint.id</b>
+    Y2K Photobooth & Print Store<br>
+    © 2026 Chibiprint.id • All Rights Reserved
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/6287877770221" target="_blank" rel="noopener" aria-label="Chat WhatsApp Chibiprint.id">
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
+  Chat WA
+</a>
+
+<script>
+(function(){
+  var WA = '6287877770221'; // 087877770221 dalam format internasional
+
+  var DATA = {
+    foto:{label:'Cetak Foto',groups:[
+      {t:'Pas Foto',i:[['Pas Foto 2x3 (Set 8 Foto)',3000],['Pas Foto 3x4 (Set 6 Foto)',3000],['Pas Foto 4x6 (Set 4 Foto)',3000]]},
+      {t:'Ukuran Small - Medium - Large',i:[['Foto 2R',1000],['Foto 3R',2000],['Foto 4R',3000],['Foto 5R',4000],['Foto 6R',5000],['Foto 8R',10000],['Foto 10R',11000],['Foto A4',13000],['Photo Strip',2500,'/ strip'],['Mini Strip',1000,'/ strip'],['Polaroid',1000,'/ polaroid']]}
+    ]},
+    ganci:{label:'Keychain & Ganci',groups:[
+      {t:'Keychain & Ganci',i:[['Keychain Akrilik',7000],['Ganci ID Card',12000]]}
+    ]},
+    cetak:{label:'Jasa Cetak',groups:[
+      {t:'Jasa Cetak',i:[['Cetak Kartu BPJS',15000],['Cetak KTM / Kartu Pelajar PVC',15000],['Cetak ID Card PVC',12000],['Cetak Undangan All Event',null],['Cetak Kartu Nama',5000,'/ kartu'],['Cetak Stiker',null],['Cetak Amplop Custom',15000],['Cetak Hangtag Ultah',5000]]}
+    ]},
+    gift:{label:'Custom Gift',groups:[
+      {t:'Custom Gift',i:[['Mini Gift Snack + Foto',15000],['Booklet Kenangan',25000],['DIY Birthday Card',20000],['Scrap Frame Costume / Bingkai',45000]]}
+    ]}
+  };
+
+  var cart = [];
+  var $ = function(id){return document.getElementById(id)};
+  var rp = function(n){return 'Rp ' + n.toLocaleString('id-ID')};
+
+  /* ---------- film strip chibi (atas, bawah, samping) ---------- */
+  var V = [1,2,3,4,5,6];
+  function cellHTML(v){return '<div class="cell v'+v+'"><svg class="ch" viewBox="0 0 120 120"><use href="#chibi"/></svg></div>'}
+  function tagHTML(){return '<div class="cell tagc"><span>chibi<br>print.id</span></div>'}
+  function seq(n){var h='';for(var i=0;i<n;i++){h += (i%7===6) ? tagHTML() : cellHTML(V[i%6]);}return h}
+  function band(el){ el.innerHTML = '<div class="track">' + seq(36) + seq(36) + '</div>'; }
+  band($('bandBottom'));
+  $('vsL').innerHTML = [1,3,2,5].map(cellHTML).join('');
+  $('vsR').innerHTML = [4,6,1,2].map(cellHTML).join('');
+
+  /* ---------- pricelist tabs ---------- */
+  var tabs = $('tabs'), body = $('priceBody');
+  var keys = Object.keys(DATA);
+  function showTab(k){
+    Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-selected', b.dataset.k===k)});
+    $('winTitle').textContent = DATA[k].label.toLowerCase().replace(/[^a-z]+/g,'_') + '.exe';
+    body.innerHTML = '';
+    DATA[k].groups.forEach(function(g){
+      var gd = document.createElement('div'); gd.className='group';
+      var h = document.createElement('h3'); h.textContent = g.t; gd.appendChild(h);
+      var list = document.createElement('div'); list.className='items';
+      g.i.forEach(function(it){
+        var d = document.createElement('div'); d.className='item';
+        var n = document.createElement('span'); n.className='n'; n.textContent = it[0];
+        var p = document.createElement('span'); p.className='p';
+        if(it[1]===null){p.textContent='TANYA WA'; p.classList.add('ask');}
+        else p.textContent = rp(it[1]) + (it[2]?' '+it[2]:'');
+        d.appendChild(n); d.appendChild(p); list.appendChild(d);
+      });
+      gd.appendChild(list); body.appendChild(gd);
+    });
+  }
+  keys.forEach(function(k){
+    var b = document.createElement('button');
+    b.type='button'; b.className='tab'; b.dataset.k=k; b.setAttribute('role','tab');
+    b.textContent = DATA[k].label;
+    b.addEventListener('click',function(){showTab(k)});
+    tabs.appendChild(b);
+  });
+  showTab(keys[0]);
+
+  /* ---------- form selects ---------- */
+  var cat = $('cat'), prod = $('prod');
+  keys.forEach(function(k){
+    var o = document.createElement('option'); o.value=k; o.textContent = DATA[k].label; cat.appendChild(o);
+  });
+  function fillProd(){
+    prod.innerHTML='';
+    DATA[cat.value].groups.forEach(function(g){
+      g.i.forEach(function(it){
+        var o = document.createElement('option');
+        o.value = it[0];
+        o.textContent = it[0] + ' (' + (it[1]===null ? 'Tanya WA' : rp(it[1])) + ')';
+        prod.appendChild(o);
+      });
+    });
+  }
+  function findItem(name){
+    var r=null;
+    DATA[cat.value].groups.forEach(function(g){g.i.forEach(function(it){if(it[0]===name) r=it})});
+    return r;
+  }
+  cat.addEventListener('change',fillProd); fillProd();
+
+  /* ---------- kirim foto toggle ---------- */
+  var radios = document.getElementsByName('kirim');
+  function kirimMode(){
+    for(var i=0;i<radios.length;i++) if(radios[i].checked) return radios[i].value;
+  }
+  Array.prototype.forEach.call(radios,function(r){
+    r.addEventListener('change',function(){ $('gdrive').style.display = kirimMode()==='gdrive'?'block':'none'; });
+  });
+
+  /* ---------- receipt ---------- */
+  function renderReceipt(){
+    $('rDate').textContent = new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+    $('rName').textContent = $('nama').value.trim() || '-';
+    $('rNote').textContent = $('catatan').value.trim() || '-';
+    var box = $('rItems'); box.innerHTML='';
+    var total = 0;
+    if(!cart.length){
+      var e = document.createElement('div'); e.className='sm'; e.textContent='Belum ada item pesanan.'; box.appendChild(e);
+    }
+    cart.forEach(function(c,idx){
+      var sub = c.price===null ? 0 : c.price*c.qty; total += sub;
+      var l = document.createElement('div'); l.className='line';
+      var left = document.createElement('span'); left.textContent = c.qty + 'x ' + c.name;
+      var right = document.createElement('span');
+      right.appendChild(document.createTextNode(c.price===null ? 'Tanya WA' : rp(sub)));
+      var x = document.createElement('button'); x.type='button'; x.className='x'; x.textContent='✕'; x.setAttribute('aria-label','Hapus '+c.name);
+      x.addEventListener('click',function(){cart.splice(idx,1); renderReceipt();});
+      right.appendChild(x);
+      l.appendChild(left); l.appendChild(right); box.appendChild(l);
+      if(c.tpl){var s=document.createElement('div'); s.className='sm'; s.textContent='» '+c.tpl; box.appendChild(s);}
+    });
+    $('rTotal').textContent = rp(total);
+    var nq = cart.reduce(function(a,c){return a+c.qty},0);
+    $('badge').textContent = nq ? nq : '';
+    $('sendBtn').href = buildLink();
+    return total;
+  }
+
+  function buildMessage(){
+    var total = 0, lines = [];
+    cart.forEach(function(c,i){
+      var sub = c.price===null ? 0 : c.price*c.qty; total += sub;
+      lines.push((i+1)+'. '+c.name+' x'+c.qty+' = '+(c.price===null?'(tanya harga)':rp(sub)));
+      if(c.tpl) lines.push('   Template/Ket: '+c.tpl);
+    });
+    var kirim = kirimMode()==='gdrive'
+      ? 'Link GDrive: ' + ($('gdrive').value.trim() || '-')
+      : 'Foto dikirim lewat chat WhatsApp';
+    return [
+      '*ORDER CHIBIPRINT.ID*',
+      'Tanggal: ' + new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}),
+      'Nama: ' + ($('nama').value.trim() || '-'),
+      '',
+      '*Pesanan:*',
+      lines.join('\n') || '-',
+      '',
+      '*Total estimasi: ' + rp(total) + '*',
+      kirim,
+      'Catatan: ' + ($('catatan').value.trim() || '-')
+    ].join('\n');
+  }
+  function buildLink(){
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(buildMessage());
+  }
+
+  /* ---------- actions ---------- */
+  $('addBtn').addEventListener('click',function(){
+    var it = findItem(prod.value);
+    var qty = Math.max(1, parseInt($('qty').value,10) || 1);
+    if(!it){ $('addMsg').textContent='Pilih produk dulu ya.'; return; }
+    cart.push({name:it[0],price:it[1],qty:qty,tpl:$('tpl').value.trim()});
+    $('tpl').value=''; $('qty').value=1;
+    $('addMsg').textContent='✓ ' + it[0] + ' masuk ke nota.';
+    renderReceipt();
+  });
+
+  ['nama','catatan','gdrive'].forEach(function(id){$(id).addEventListener('input',renderReceipt)});
+  Array.prototype.forEach.call(radios,function(r){r.addEventListener('change',renderReceipt)});
+
+  $('sendBtn').addEventListener('click',function(e){
+    if(!cart.length){
+      e.preventDefault();
+      $('sendMsg').textContent='Nota masih kosong. Klik “Tambah ke nota” dulu.';
+      return;
+    }
+    if(!$('nama').value.trim()){
+      e.preventDefault();
+      $('sendMsg').textContent='Isi nama pemesan dulu ya.';
+      $('nama').focus();
+      return;
+    }
+    $('sendMsg').textContent='';
+    this.href = buildLink(); // pastikan isi pesan terbaru
+  });
+
+  /* ---------- tab router ---------- */
+  var TABS = ['home','pricelist','order','template','qris'];
+  var panels = document.querySelectorAll('.panel');
+  var navLinks = document.querySelectorAll('[data-go]');
+  function show(name, scroll){
+    if(name==='nota') name='order';
+    if(TABS.indexOf(name)<0) name='home';
+    document.body.setAttribute('data-tab', name);
+    Array.prototype.forEach.call(panels,function(p){p.classList.toggle('show', p.dataset.tab===name)});
+    Array.prototype.forEach.call(navLinks,function(a){
+      var on = a.dataset.go===name; a.classList.toggle('on',on);
+      if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(scroll!==false) window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var name = a.getAttribute('href').slice(1);
+    if(TABS.indexOf(name)<0) return;
+    e.preventDefault();
+    history.replaceState(null,'','#'+name);
+    show(name);
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1), false);
+
+  /* ---------- sparkle halus saat kursor bergerak / layar disentuh ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    var GLYPHS = ['✦','♡'];
+    var COLORS = ['#ff4fa3','#c9a7ff','#9fe3ff','#ffb3d9'];
+    var last = 0;
+    function spark(x,y){
+      var s = document.createElement('span');
+      s.className = 'spark';
+      s.textContent = GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.color = COLORS[Math.floor(Math.random()*COLORS.length)];
+      s.style.setProperty('--dx', (Math.random()*50-25) + 'px');
+      s.style.setProperty('--dy', (Math.random()*50+10) + 'px');
+      document.body.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 850);
+    }
+    document.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse') return;
+      var now = Date.now();
+      if(now-last<90) return;
+      last = now; spark(e.clientX,e.clientY);
+    });
+    document.addEventListener('pointerdown',function(e){
+      for(var i=0;i<4;i++) spark(e.clientX,e.clientY);
+    });
+  }
+
+  renderReceipt();
+})();
+</script>
+</body>
+</html>
